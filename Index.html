@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chocolate Badam | India's Premium Chocolate & Gift Destination</title>
+<meta name="description" content="Chocolate Badam — 2000+ premium chocolates, almond chocolates, gift hampers & festive boxes. Fast delivery across Mandi Dabwali, Haryana. Order online or via WhatsApp.">
+<meta name="theme-color" content="#2b1208">
+<link rel="manifest" href="data:application/json,{%22name%22:%22Chocolate%20Badam%22,%22short_name%22:%22ChocolateBadam%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%232b1208%22,%22theme_color%22:%22%232b1208%22}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cocoa-950:#1c0d06;
+    --cocoa-900:#2b1208;
+    --cocoa-800:#3e1c0d;
+    --cocoa-700:#5a2c14;
+    --cream:#f6ecd9;
+    --cream-dim:#e7d9bd;
+    --gold:#cda35a;
+    --gold-bright:#e9c789;
+    --gold-deep:#a87f3e;
+    --almond:#d9b48f;
+    --line:rgba(233,199,137,0.18);
+    --shadow:0 30px 60px -25px rgba(0,0,0,.6);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cocoa-950);
+    color:var(--cream);
+    font-family:'Manrope',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold); color:var(--cocoa-950);}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  h1,h2,h3,h4{font-family:'Cormorant Garamond', serif; font-weight:600; letter-spacing:.01em;}
+  .eyebrow{
+    font-family:'Marcellus', serif;
+    text-transform:uppercase;
+    letter-spacing:.32em;
+    font-size:.7rem;
+    color:var(--gold);
+  }
+  .wrap{max-width:1280px; margin:0 auto; padding:0 28px;}
+  :focus-visible{outline:2px solid var(--gold-bright); outline-offset:3px;}
+
+  /* background texture */
+  body::before{
+    content:"";
+    position:fixed; inset:0; z-index:-2;
+    background:
+      radial-gradient(60% 50% at 18% 10%, rgba(205,163,90,.10), transparent 60%),
+      radial-gradient(50% 40% at 85% 0%, rgba(233,199,137,.07), transparent 60%),
+      var(--cocoa-950);
+  }
+  body::after{
+    content:"";
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    opacity:.5;
+    background-image:radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:3px 3px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:18px 0;
+    transition:.4s ease;
+    background:rgba(28,13,6,0);
+  }
+  header.scrolled{
+    background:rgba(28,13,6,0.72);
+    backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    border-bottom:1px solid var(--line);
+    padding:12px 0;
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; gap:24px;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; color:var(--cream);}
+  .brand .mark{
+    width:38px; height:38px; border-radius:50%;
+    display:grid; place-items:center;
+    background:conic-gradient(from 180deg, var(--gold-deep), var(--gold-bright), var(--gold-deep));
+    color:var(--cocoa-950); font-family:'Marcellus',serif; font-size:1.1rem;
+    box-shadow:0 6px 18px rgba(205,163,90,.35);
+  }
+  .brand .sub{display:block; font-family:'Manrope',sans-serif; font-size:.6rem; letter-spacing:.25em; color:var(--gold); text-transform:uppercase; font-weight:600;}
+  .navlinks{display:flex; gap:30px; list-style:none;}
+  .navlinks a{font-size:.84rem; letter-spacing:.04em; color:var(--cream-dim); position:relative; padding:4px 0; transition:.3s;}
+  .navlinks a::after{content:""; position:absolute; left:0; bottom:-2px; width:0; height:1px; background:var(--gold); transition:.35s;}
+  .navlinks a:hover{color:var(--gold-bright);}
+  .navlinks a:hover::after{width:100%;}
+  .navcta{display:flex; align-items:center; gap:12px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 22px; border-radius:999px;
+    font-size:.78rem; letter-spacing:.05em; font-weight:600;
+    border:1px solid transparent; cursor:pointer;
+    transition:.35s cubic-bezier(.2,.8,.2,1);
+    white-space:nowrap;
+  }
+  .btn-gold{background:linear-gradient(135deg, var(--gold-bright), var(--gold-deep)); color:var(--cocoa-950); box-shadow:0 10px 24px -8px rgba(205,163,90,.55);}
+  .btn-gold:hover{transform:translateY(-2px); box-shadow:0 16px 30px -8px rgba(205,163,90,.7);}
+  .btn-ghost{border-color:var(--line); color:var(--cream); background:rgba(255,255,255,0.03);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-bright);}
+  .btn-wa{background:#1f3d2f; color:#bdf2cf; border:1px solid #2f5a44;}
+  .btn-wa:hover{transform:translateY(-2px); background:#244a37;}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .burger span{width:24px; height:2px; background:var(--cream);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:100svh; display:flex; align-items:center;
+    padding:140px 0 90px;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute; inset:0; z-index:-1;
+  }
+  .hero-bg img{width:100%; height:100%; object-fit:cover; opacity:.42; filter:saturate(1.05) contrast(1.05);}
+  .hero-bg::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(28,13,6,.55) 0%, rgba(28,13,6,.85) 60%, var(--cocoa-950) 100%),
+               linear-gradient(90deg, rgba(28,13,6,.9) 0%, rgba(28,13,6,.25) 55%);
+  }
+  .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:50px; align-items:center;}
+  .hero h1{
+    font-size:clamp(2.6rem, 5.4vw, 4.6rem);
+    line-height:1.04;
+    color:var(--cream);
+    margin:18px 0 22px;
+  }
+  .hero h1 em{font-style:italic; color:var(--gold-bright);}
+  .hero p.lead{font-size:1.05rem; color:var(--cream-dim); max-width:520px; line-height:1.7; margin-bottom:34px;}
+  .hero-ctas{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:46px;}
+  .stat-row{display:flex; gap:38px; flex-wrap:wrap;}
+  .stat-row .stat b{display:block; font-family:'Cormorant Garamond',serif; font-size:2rem; color:var(--gold-bright);}
+  .stat-row .stat span{font-size:.72rem; letter-spacing:.06em; color:var(--cream-dim); text-transform:uppercase;}
+
+  .hero-card{
+    position:relative; border-radius:28px; overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    aspect-ratio:4/5;
+  }
+  .hero-card img{width:100%; height:100%; object-fit:cover;}
+  .hero-card::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 50%, rgba(28,13,6,.85)); }
+  .hero-card .tag{
+    position:absolute; left:18px; bottom:18px; right:18px;
+    display:flex; justify-content:space-between; align-items:flex-end;
+  }
+  .hero-card .tag .name{font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--cream);}
+  .hero-card .tag .price{font-family:'Marcellus',serif; color:var(--gold-bright); font-size:1.1rem;}
+  .float-badge{
+    position:absolute; top:22px; left:-18px;
+    background:rgba(28,13,6,.78); backdrop-filter:blur(10px);
+    border:1px solid var(--line); border-radius:16px;
+    padding:14px 18px; display:flex; gap:10px; align-items:center;
+    animation:floatY 4.5s ease-in-out infinite;
+  }
+  .float-badge .ico{width:34px; height:34px; border-radius:50%; background:var(--gold); display:grid; place-items:center; color:var(--cocoa-950); font-weight:700;}
+  @keyframes floatY{0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)}}
+
+  .marquee{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.02);
+    padding:14px 0; overflow:hidden; white-space:nowrap;
+  }
+  .marquee-track{display:inline-flex; gap:50px; animation:scrollLeft 26s linear infinite;}
+  .marquee-track span{font-family:'Marcellus',serif; letter-spacing:.18em; font-size:.78rem; text-transform:uppercase; color:var(--gold);}
+  @keyframes scrollLeft{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+
+  /* ---------- SECTION HEAD ---------- */
+  section{padding:108px 0;}
+  .sec-head{max-width:680px; margin-bottom:56px;}
+  .sec-head h2{font-size:clamp(2rem,3.6vw,3rem); margin-top:12px; color:var(--cream);}
+  .sec-head p{color:var(--cream-dim); margin-top:16px; line-height:1.7; font-size:.98rem;}
+  .sec-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+
+  /* ---------- CATEGORY / PRODUCTS ---------- */
+  .cat-scroller{display:flex; gap:14px; overflow-x:auto; padding-bottom:16px; margin-bottom:46px; scrollbar-width:none;}
+  .cat-scroller::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:0 0 auto; padding:10px 20px; border-radius:999px; border:1px solid var(--line);
+    font-size:.78rem; letter-spacing:.03em; color:var(--cream-dim); cursor:pointer; transition:.3s;
+    background:rgba(255,255,255,.02);
+  }
+  .chip.active, .chip:hover{background:var(--gold); color:var(--cocoa-950); border-color:var(--gold); font-weight:600;}
+
+  .grid-products{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+  .pcard{
+    border-radius:20px; overflow:hidden; border:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01));
+    transition:.4s cubic-bezier(.2,.8,.2,1); position:relative;
+  }
+  .pcard:hover{transform:translateY(-8px); border-color:rgba(233,199,137,.4); box-shadow:0 24px 40px -20px rgba(0,0,0,.55);}
+  .pcard .pimg{aspect-ratio:1/1; overflow:hidden;}
+  .pcard .pimg img{width:100%; height:100%; object-fit:cover; transition:.6s;}
+  .pcard:hover .pimg img{transform:scale(1.08);}
+  .pcard .pbody{padding:18px 18px 22px;}
+  .pcard .ptag{font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold);}
+  .pcard h3{font-size:1.18rem; margin:7px 0 6px; color:var(--cream);}
+  .pcard .pmeta{display:flex; justify-content:space-between; align-items:center; margin-top:12px;}
+  .pcard .price{font-family:'Marcellus',serif; color:var(--gold-bright); font-size:1.05rem;}
+  .pcard .add{
+    width:36px; height:36px; border-radius:50%; border:1px solid var(--line);
+    display:grid; place-items:center; color:var(--cream); cursor:pointer; transition:.3s; background:none;
+  }
+  .pcard .add:hover{background:var(--gold); color:var(--cocoa-950); border-color:var(--gold);}
+  .badge-new{position:absolute; top:14px; left:14px; background:var(--cocoa-950); border:1px solid var(--gold); color:var(--gold-bright); font-size:.6rem; letter-spacing:.12em; padding:5px 10px; border-radius:999px; text-transform:uppercase; z-index:2;}
+
+  .more-row{display:flex; justify-content:center; margin-top:48px;}
+
+  /* category tiles */
+  .cat-tiles{display:grid; grid-template-columns:repeat(5,1fr); gap:18px;}
+  .ctile{
+    position:relative; aspect-ratio:3/3.6; border-radius:18px; overflow:hidden; border:1px solid var(--line);
+  }
+  .ctile img{width:100%; height:100%; object-fit:cover; transition:.6s;}
+  .ctile:hover img{transform:scale(1.1);}
+  .ctile .lbl{
+    position:absolute; inset:auto 0 0 0; padding:16px;
+    background:linear-gradient(180deg, transparent, rgba(20,9,4,.92));
+  }
+  .ctile .lbl span{font-family:'Cormorant Garamond',serif; font-size:1.05rem; color:var(--cream);}
+  .ctile .lbl small{display:block; color:var(--gold); font-size:.65rem; letter-spacing:.1em; text-transform:uppercase; margin-top:3px;}
+
+  /* ---------- FEATURES ---------- */
+  .feat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+  .feat{
+    border:1px solid var(--line); border-radius:18px; padding:30px 24px;
+    background:rgba(255,255,255,.025); transition:.35s;
+  }
+  .feat:hover{border-color:rgba(233,199,137,.4); transform:translateY(-6px);}
+  .feat .fi{
+    width:50px; height:50px; border-radius:14px; margin-bottom:18px;
+    display:grid; place-items:center; background:rgba(205,163,90,.12); color:var(--gold-bright); font-size:1.3rem;
+  }
+  .feat h4{color:var(--cream); font-size:1.15rem; margin-bottom:8px;}
+  .feat p{color:var(--cream-dim); font-size:.86rem; line-height:1.6;}
+
+  /* ---------- GALLERY (masonry) ---------- */
+  .masonry{
+    columns:4 220px; column-gap:18px;
+  }
+  .masonry .mitem{
+    break-inside:avoid; margin-bottom:18px; border-radius:16px; overflow:hidden;
+    border:1px solid var(--line); position:relative;
+  }
+  .masonry .mitem img{width:100%; display:block; transition:.5s;}
+  .masonry .mitem:hover img{transform:scale(1.05); filter:brightness(1.05);}
+  .masonry .mitem .cap{
+    position:absolute; left:0; right:0; bottom:0; padding:12px 14px;
+    background:linear-gradient(180deg, transparent, rgba(20,9,4,.9));
+    font-size:.74rem; letter-spacing:.04em; color:var(--cream);
+    opacity:0; transition:.3s;
+  }
+  .masonry .mitem:hover .cap{opacity:1;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .test-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .tcard{border:1px solid var(--line); border-radius:18px; padding:30px; background:rgba(255,255,255,.025);}
+  .stars{color:var(--gold-bright); letter-spacing:2px; margin-bottom:14px;}
+  .tcard p{color:var(--cream-dim); font-size:.92rem; line-height:1.7; margin-bottom:20px;}
+  .tcard .who{display:flex; align-items:center; gap:12px;}
+  .tcard .who .av{width:42px; height:42px; border-radius:50%; background:var(--gold); color:var(--cocoa-950); display:grid; place-items:center; font-family:'Cormorant Garamond',serif; font-weight:700;}
+  .tcard .who b{display:block; color:var(--cream); font-size:.88rem;}
+  .tcard .who span{font-size:.72rem; color:var(--cream-dim);}
+
+  /* ---------- OFFER STRIP ---------- */
+  .offer{
+    border-radius:28px; overflow:hidden; position:relative;
+    padding:70px 50px; text-align:center;
+    background:linear-gradient(135deg, var(--cocoa-800), var(--cocoa-900));
+    border:1px solid var(--line);
+  }
+  .offer::before{content:""; position:absolute; inset:0; background:radial-gradient(60% 80% at 50% 0%, rgba(233,199,137,.16), transparent 70%);}
+  .offer h2{font-size:clamp(1.8rem,3vw,2.6rem); margin-bottom:14px; position:relative;}
+  .offer p{color:var(--cream-dim); margin-bottom:30px; position:relative;}
+  .offer .btn{position:relative;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:60px; align-items:center;}
+  .about-img{position:relative; border-radius:24px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow);}
+  .about-img img{width:100%; aspect-ratio:4/5; object-fit:cover;}
+  .about-text p{color:var(--cream-dim); line-height:1.85; margin-bottom:18px; font-size:.98rem;}
+  .signature{font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--gold-bright); font-size:1.5rem; margin-top:26px;}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:820px; margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:24px 4px; cursor:pointer; font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:var(--cream);
+  }
+  .faq-q .plus{color:var(--gold); font-size:1.4rem; transition:.3s;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:.4s ease; color:var(--cream-dim); font-size:.92rem; line-height:1.7;}
+  .faq-item.open .faq-a{max-height:200px; padding-bottom:22px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px;}
+  .contact-card{border:1px solid var(--line); border-radius:20px; padding:36px; background:rgba(255,255,255,.025);}
+  .contact-card .row{display:flex; gap:16px; align-items:flex-start; margin-bottom:24px;}
+  .contact-card .ico{width:42px; height:42px; border-radius:12px; background:rgba(205,163,90,.14); color:var(--gold-bright); display:grid; place-items:center; flex:0 0 auto;}
+  .contact-card h4{color:var(--cream); font-size:1rem; margin-bottom:4px;}
+  .contact-card span{color:var(--cream-dim); font-size:.88rem;}
+  .map-box{border-radius:20px; overflow:hidden; border:1px solid var(--line); min-height:340px;}
+  .map-box iframe{width:100%; height:100%; min-height:340px; border:0; filter:grayscale(.3) invert(.92) contrast(.9);}
+  form.qform{display:grid; gap:14px; margin-top:10px;}
+  .qform input, .qform textarea{
+    width:100%; padding:13px 16px; border-radius:10px; border:1px solid var(--line);
+    background:rgba(255,255,255,.03); color:var(--cream); font-family:'Manrope',sans-serif; font-size:.88rem;
+  }
+  .qform input::placeholder, .qform textarea::placeholder{color:#a8927a;}
+  .qform input:focus, .qform textarea:focus{outline:none; border-color:var(--gold);}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line); padding:70px 0 28px; background:var(--cocoa-900);}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.3fr; gap:50px; margin-bottom:50px;}
+  .foot-brand p{color:var(--cream-dim); font-size:.86rem; line-height:1.7; margin:16px 0 22px; max-width:280px;}
+  .social{display:flex; gap:10px;}
+  .social a{width:38px; height:38px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; color:var(--cream); font-size:.85rem; transition:.3s;}
+  .social a:hover{background:var(--gold); color:var(--cocoa-950); border-color:var(--gold);}
+  .foot-col h5{font-family:'Marcellus',serif; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin-bottom:18px;}
+  .foot-col ul{list-style:none; display:grid; gap:11px;}
+  .foot-col a{color:var(--cream-dim); font-size:.86rem; transition:.3s;}
+  .foot-col a:hover{color:var(--gold-bright);}
+  .news-form{display:flex; gap:8px; margin-top:14px;}
+  .news-form input{flex:1; padding:11px 14px; border-radius:8px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--cream); font-size:.82rem;}
+  .news-form button{padding:11px 18px; border-radius:8px; border:none; background:var(--gold); color:var(--cocoa-950); font-weight:700; cursor:pointer; font-size:.8rem;}
+  .foot-bottom{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding-top:26px; border-top:1px solid var(--line); font-size:.78rem; color:#a8927a;}
+  .foot-bottom .legal{display:flex; gap:18px;}
+
+  /* whatsapp float */
+  .wa-float{
+    position:fixed; bottom:24px; right:24px; z-index:200;
+    width:58px; height:58px; border-radius:50%; background:#25D366;
+    display:grid; place-items:center; box-shadow:0 12px 30px -8px rgba(37,211,102,.6);
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)} 70%{box-shadow:0 0 0 16px rgba(37,211,102,0)} 100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  [data-reveal]{opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s ease;}
+  [data-reveal].in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+    [data-reveal]{opacity:1; transform:none;}
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1080px){
+    .grid-products{grid-template-columns:repeat(3,1fr);}
+    .cat-tiles{grid-template-columns:repeat(3,1fr);}
+    .feat-grid{grid-template-columns:repeat(2,1fr);}
+    .test-grid{grid-template-columns:1fr 1fr;}
+    .masonry{columns:3 200px;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:860px){
+    .navlinks{display:none;}
+    .burger{display:flex;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-card{max-width:380px; margin:0 auto;}
+    .about-grid, .contact-grid{grid-template-columns:1fr;}
+    .stat-row{gap:24px;}
+  }
+  @media (max-width:600px){
+    .grid-products{grid-template-columns:repeat(2,1fr);}
+    .cat-tiles{grid-template-columns:repeat(2,1fr);}
+    .feat-grid{grid-template-columns:1fr;}
+    .test-grid{grid-template-columns:1fr;}
+    .masonry{columns:2 150px;}
+    .foot-grid{grid-template-columns:1fr;}
+    section{padding:74px 0;}
+    .offer{padding:48px 24px;}
+  }
+
+  /* mobile menu */
+  .mobile-menu{
+    position:fixed; inset:0 0 0 auto; width:78%; max-width:320px; height:100%;
+    background:var(--cocoa-900); border-left:1px solid var(--line);
+    z-index:300; transform:translateX(100%); transition:.4s ease; padding:90px 28px 28px;
+    display:flex; flex-direction:column; gap:24px;
+  }
+  .mobile-menu.open{transform:translateX(0);}
+  .mobile-menu a{font-family:'Cormorant Garamond',serif; font-size:1.3rem; color:var(--cream);}
+  .mob-overlay{position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:299; opacity:0; pointer-events:none; transition:.3s;}
+  .mob-overlay.open{opacity:1; pointer-events:auto;}
+  .mob-close{position:absolute; top:24px; right:24px; background:none; border:none; color:var(--cream); font-size:1.6rem; cursor:pointer;}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="#home" class="brand"><span class="mark">CB</span><span>Chocolate Badam<span class="sub">Premium Chocolates</span></span></a>
+      <ul class="navlinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="navcta">
+        <a class="btn btn-wa" href="https://wa.me/918360780792?text=Hi%20Chocolate%20Badam%2C%20I%27d%20like%20to%20order%20chocolates!" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-gold" href="#shop">Order Now</a>
+        <button class="burger" id="burgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="mob-overlay" id="mobOverlay"></div>
+<div class="mobile-menu" id="mobMenu">
+  <button class="mob-close" id="mobClose" aria-label="Close menu">&times;</button>
+  <a href="#home">Home</a>
+  <a href="#shop">Shop</a>
+  <a href="#categories">Categories</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#offers">Offers</a>
+  <a href="#about">About</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Contact</a>
+  <a class="btn btn-gold" style="margin-top:10px; justify-content:center;" href="tel:+918360780792">Call Now</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=1800&q=80" alt="Melting premium dark chocolate">
+  </div>
+  <div class="wrap hero-grid">
+    <div data-reveal>
+      <span class="eyebrow">Est. Mandi Dabwali · Haryana</span>
+      <h1>India's <em>Premium</em> Chocolate &amp; Gift Destination</h1>
+      <p class="lead">2000+ premium chocolates, hand-finished almond truffles &amp; festive hampers — crafted fresh and delivered with care, right to your door.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#shop">Order Now</a>
+        <a class="btn btn-wa" href="https://wa.me/918360780792?text=Hi%20Chocolate%20Badam%2C%20I%27d%20like%20to%20order%20chocolates!" target="_blank" rel="noopener">WhatsApp Order</a>
+        <a class="btn btn-ghost" href="tel:+918360780792">Call Now</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>2000+</b><span>Chocolate Varieties</span></div>
+        <div class="stat"><b>Same Day</b><span>Local Delivery</span></div>
+        <div class="stat"><b>100%</b><span>Fresh &amp; Secure</span></div>
+      </div>
+    </div>
+    <div data-reveal style="position:relative;">
+      <div class="float-badge"><span class="ico">★</span><div><b style="display:block;font-size:.85rem;">4.9/5 Rated</b><span style="font-size:.7rem;color:var(--cream-dim);">By 1,200+ customers</span></div></div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=900&q=80" alt="Luxury chocolate gift box">
+        <div class="tag"><span class="name">Signature Almond Box</span><span class="price">₹899</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Milk Chocolate</span><span>Dark Chocolate</span><span>Badam Chocolate</span><span>Handmade Truffles</span><span>Imported Chocolates</span><span>Festival Gift Boxes</span><span>Corporate Gifts</span><span>Sugar-Free Range</span>
+    <span>Milk Chocolate</span><span>Dark Chocolate</span><span>Badam Chocolate</span><span>Handmade Truffles</span><span>Imported Chocolates</span><span>Festival Gift Boxes</span><span>Corporate Gifts</span><span>Sugar-Free Range</span>
+  </div>
+</div>
+
+<!-- ============ CATEGORIES ============ -->
+<section id="categories">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Explore</span>
+      <h2>Shop by Category</h2>
+      <p>From everyday indulgence to once-a-year celebrations — find the right box for every occasion.</p>
+    </div>
+    <div class="cat-tiles" data-reveal>
+      <div class="ctile"><img src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=500&q=80" alt="Dark chocolate bars"><div class="lbl"><small>20+ items</small><span>Dark Chocolate</span></div></div>
+      <div class="ctile"><img src="https://images.unsplash.com/photo-1623660053975-cf75a8be0908?auto=format&fit=crop&w=500&q=80" alt="Almond chocolates"><div class="lbl"><small>40+ items</small><span>Badam Chocolate</span></div></div>
+      <div class="ctile"><img src="https://images.unsplash.com/photo-1604881991720-f91add269bed?auto=format&fit=crop&w=500&q=80" alt="Chocolate gift hampers"><div class="lbl"><small>60+ items</small><span>Gift Hampers</span></div></div>
+      <div class="ctile"><img src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=500&q=80" alt="Premium truffles"><div class="lbl"><small>30+ items</small><span>Premium Truffles</span></div></div>
+      <div class="ctile"><img src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=500&q=80" alt="Handmade chocolates"><div class="lbl"><small>50+ items</small><span>Handmade Range</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOP / PRODUCTS ============ -->
+<section id="shop">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">2000+ Varieties</span>
+      <h2>Bestselling Chocolates</h2>
+      <p>A taste of our most-loved creations — fresh, handcrafted, and ready to ship today.</p>
+    </div>
+    <div class="cat-scroller" data-reveal>
+      <span class="chip active">All</span>
+      <span class="chip">Milk Chocolate</span>
+      <span class="chip">Dark Chocolate</span>
+      <span class="chip">Almond Chocolate</span>
+      <span class="chip">Truffles</span>
+      <span class="chip">Gift Packs</span>
+      <span class="chip">Dry Fruit</span>
+      <span class="chip">Sugar-Free</span>
+      <span class="chip">Kids Collection</span>
+    </div>
+
+    <div class="grid-products" data-reveal>
+      <div class="pcard">
+        <span class="badge-new">Bestseller</span>
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=500&q=80" alt="Dark chocolate bar"></div>
+        <div class="pbody"><span class="ptag">Dark Chocolate</span><h3>72% Belgian Dark Bar</h3>
+          <div class="pmeta"><span class="price">₹249</span><button class="add" aria-label="Add to cart">+</button></div>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1623660053975-cf75a8be0908?auto=format&fit=crop&w=500&q=80" alt="Badam almond chocolate"></div>
+        <div class="pbody"><span class="ptag">Badam Chocolate</span><h3>Royal Almond Badam Bites</h3>
+          <div class="pmeta"><span class="price">₹399</span><button class="add" aria-label="Add to cart">+</button></div>
+        </div>
+      </div>
+      <div class="pcard">
+        <span class="badge-new">New</span>
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=500&q=80" alt="Premium truffles"></div>
+        <div class="pbody"><span class="ptag">Premium Truffles</span><h3>Hazelnut Truffle Domes</h3>
+          <div class="pmeta"><span class="price">₹549</span><button class="add" aria-label="Add to cart">+</button></div>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1604881991720-f91add269bed?auto=format&fit=crop&w=500&q=80" alt="Luxury chocolate gift box"></div>
+        <div class="pbody"><span class="ptag">Gift Hampers</span><h3>Luxury Celebration Hamper</h3>
+          <div class="pmeta"><span class="price">₹1,299</span><button class="add" aria-label="Add to cart">+</button></div>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=500&q=80" alt="Handmade chocolates"></div>
+        <div class="pbody"><span class="ptag">Handmade</span><h3>Assorted Handmade Box (16pc)</h3>
+          <div class="pmeta"><span class="price">₹699</span><button class="add" aria-label="Add to cart">+</button></div>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=500&q=80" alt="Milk chocolate bars"></div>
+        <div class="pbody"><span class="ptag">Milk Chocolate</span><h3>Classic Milk Chocolate Slab</h3>
+          <div class="pmeta"><span class="price">₹199</span><button class="add" aria-label="Add to cart">+</button></div>
+        </div>
+      </div>
+      <div class="pcard">
+        <span class="badge-new">Festive</span>
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=500&q=80" alt="Festival chocolate gift box"></div>
+        <div class="pbody"><span class="ptag">Festival Gift Box</span><h3>Diwali Special Gift Box</h3>
+          <div class="pmeta"><span class="price">₹999</span><button class="add" aria-label="Add to cart">+</button></div>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1583524505974-6facd53f4297?auto=format&fit=crop&w=500&q=80" alt="Sugar-free chocolate"></div>
+        <div class="pbody"><span class="ptag">Sugar-Free</span><h3>Sugar-Free Dark Almond Bar</h3>
+          <div class="pmeta"><span class="price">₹329</span><button class="add" aria-label="Add to cart">+</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="more-row" data-reveal><a class="btn btn-ghost" href="#">View All 2000+ Chocolates</a></div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section id="features" style="background:rgba(255,255,255,.015);">
+  <div class="wrap">
+    <div class="sec-head center" style="margin-left:auto;margin-right:auto;text-align:center;" data-reveal>
+      <span class="eyebrow">Why Chocolate Badam</span>
+      <h2>An Effortless, Premium Experience</h2>
+    </div>
+    <div class="feat-grid" data-reveal>
+      <div class="feat"><div class="fi">⚡</div><h4>Fast &amp; Same-Day Delivery</h4><p>Order before 4 PM for same-day delivery within Mandi Dabwali and nearby areas.</p></div>
+      <div class="feat"><div class="fi">🍫</div><h4>Fresh Premium Quality</h4><p>Every batch is handcrafted fresh, using premium cocoa and farm-sourced almonds.</p></div>
+      <div class="feat"><div class="fi">🔒</div><h4>Secure Payments &amp; COD</h4><p>Pay securely online or choose Cash on Delivery — whatever suits you best.</p></div>
+      <div class="feat"><div class="fi">💬</div><h4>WhatsApp Ordering</h4><p>Skip the form — order directly over WhatsApp and track your delivery live.</p></div>
+      <div class="feat"><div class="fi">🎁</div><h4>Gift Message Option</h4><p>Add a personal handwritten-style note to any hamper, free of charge.</p></div>
+      <div class="feat"><div class="fi">⭐</div><h4>Loved by Customers</h4><p>Rated 4.9/5 by over 1,200 happy customers across Haryana.</p></div>
+      <div class="feat"><div class="fi">🔍</div><h4>Smart Search &amp; Filters</h4><p>Find exactly what you need by flavour, occasion, price or dietary need.</p></div>
+      <div class="feat"><div class="fi">🏷️</div><h4>Discount Coupons</h4><p>Seasonal offers and loyalty coupons applied automatically at checkout.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Gallery</span>
+      <h2>A Closer Look at Our Craft</h2>
+      <p>Premium hampers, almond chocolates and festive collections — straight from our Mandi Dabwali store.</p>
+    </div>
+    <div class="masonry" data-reveal>
+      <div class="mitem"><img src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=500&q=80" alt="Premium chocolate bar"><div class="cap">Premium Dark Chocolate</div></div>
+      <div class="mitem"><img src="https://images.unsplash.com/photo-1604881991720-f91add269bed?auto=format&fit=crop&w=500&q=80" alt="Luxury chocolate gift box"><div class="cap">Luxury Gift Boxes</div></div>
+      <div class="mitem"><img src="https://images.unsplash.com/photo-1623660053975-cf75a8be0908?auto=format&fit=crop&w=500&q=80" alt="Almond chocolates"><div class="cap">Almond Chocolates</div></div>
+      <div class="mitem"><img src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=500&q=80" alt="Handmade chocolates"><div class="cap">Handmade Selection</div></div>
+      <div class="mitem"><img src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=500&q=80" alt="Chocolate truffles"><div class="cap">Luxury Hampers</div></div>
+      <div class="mitem"><img src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=500&q=80" alt="Chocolate bars closeup"><div class="cap">Close-up Photography</div></div>
+      <div class="mitem"><img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=500&q=80" alt="Festive chocolate packaging"><div class="cap">Festival Packaging</div></div>
+      <div class="mitem"><img src="https://images.unsplash.com/photo-1583524505974-6facd53f4297?auto=format&fit=crop&w=500&q=80" alt="Assorted chocolate display"><div class="cap">Birthday Gifts</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OFFERS ============ -->
+<section id="offers">
+  <div class="wrap">
+    <div class="offer" data-reveal>
+      <span class="eyebrow">Limited Time</span>
+      <h2>Flat 20% Off on Festival Gift Boxes</h2>
+      <p>Use code <strong style="color:var(--gold-bright)">BADAM20</strong> at checkout. Valid on all hampers above ₹999.</p>
+      <a class="btn btn-gold" href="#shop">Claim Offer</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-img" data-reveal>
+      <img src="https://images.unsplash.com/photo-1604881991720-f91add269bed?auto=format&fit=crop&w=700&q=80" alt="Chocolate Badam store display">
+    </div>
+    <div class="about-text" data-reveal>
+      <span class="eyebrow">Our Story</span>
+      <h2 style="margin:14px 0 20px;">Crafted With Heart, in the Heart of Haryana</h2>
+      <p>Chocolate Badam was founded by Aashish Sharma with one goal: bring world-class chocolate craftsmanship to Mandi Dabwali. What began as a small counter near the F.C.I. Godown has grown into a destination for 2000+ chocolate creations.</p>
+      <p>Every bar, truffle and hamper is made fresh in small batches, blending premium cocoa with locally sourced almonds — the "Badam" in our name. We believe gifting chocolate should feel personal, which is why every order can carry your own handwritten message.</p>
+      <p>Today, families across the region trust us for birthdays, weddings, festivals and everyday indulgence — delivered fast, packaged beautifully, and always fresh.</p>
+      <div class="signature">— Aashish Sharma, Founder</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section style="background:rgba(255,255,255,.015);">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <span class="eyebrow">Reviews</span>
+      <h2>What Our Customers Say</h2>
+    </div>
+    <div class="test-grid" data-reveal>
+      <div class="tcard"><div class="stars">★★★★★</div><p>"The almond chocolate hamper I ordered for my sister's wedding was stunning — fresh, beautifully packed, and delivered right on time."</p><div class="who"><div class="av">R</div><div><b>Riya Mehta</b><span>Mandi Dabwali</span></div></div></div>
+      <div class="tcard"><div class="stars">★★★★★</div><p>"Ordered via WhatsApp and had same-day delivery. The dark chocolate truffles are easily the best I've had in Haryana."</p><div class="who"><div class="av">S</div><div><b>Sahil Verma</b><span>Sirsa</span></div></div></div>
+      <div class="tcard"><div class="stars">★★★★★</div><p>"Our corporate Diwali gifts were a huge hit. Premium packaging, great taste, and excellent customer service throughout."</p><div class="who"><div class="av">P</div><div><b>Priya Nair</b><span>Bathinda</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <span class="eyebrow">Questions</span>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq" data-reveal>
+      <div class="faq-item open">
+        <div class="faq-q"><span>Do you offer same-day delivery?</span><span class="plus">+</span></div>
+        <div class="faq-a">Yes, same-day delivery is available within Mandi Dabwali and surrounding areas for orders placed before 4 PM.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Is Cash on Delivery available?</span><span class="plus">+</span></div>
+        <div class="faq-a">Absolutely — you can choose COD or secure online payment at checkout.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Can I add a gift message to my order?</span><span class="plus">+</span></div>
+        <div class="faq-a">Yes, every hamper and gift box includes a free personalised gift message option.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>How do I place a bulk or corporate order?</span><span class="plus">+</span></div>
+        <div class="faq-a">Message us on WhatsApp or call +91 8360780792 and our team will help curate a corporate gifting package.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Do you have sugar-free chocolate options?</span><span class="plus">+</span></div>
+        <div class="faq-a">Yes, we offer a dedicated sugar-free range across dark and badam chocolate varieties.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Get In Touch</span>
+      <h2>We'd Love to Hear From You</h2>
+      <p>Reach out for orders, bulk gifting or any questions about our chocolates.</p>
+    </div>
+    <div class="contact-grid">
+      <div data-reveal>
+        <div class="contact-card">
+          <div class="row"><div class="ico">📞</div><div><h4>Call or WhatsApp</h4><span>+91 8360780792</span></div></div>
+          <div class="row"><div class="ico">📍</div><div><h4>Visit Our Store</h4><span>Ward No. 6, Kabir Basti, Near F.C.I. Godown, Mandi Dabwali, Haryana, India</span></div></div>
+          <div class="row"><div class="ico">🕐</div><div><h4>Store Hours</h4><span>Mon – Sun · 9:00 AM – 9:00 PM</span></div></div>
+          <form class="qform" onsubmit="return false;">
+            <input type="text" placeholder="Your Name" required>
+            <input type="tel" placeholder="Phone Number" required>
+            <textarea rows="3" placeholder="Your Message"></textarea>
+            <button class="btn btn-gold" style="justify-content:center;">Send Message</button>
+          </form>
+        </div>
+      </div>
+      <div data-reveal class="map-box">
+        <iframe src="https://www.google.com/maps?q=Mandi%20Dabwali%2C%20Haryana%2C%20India&output=embed" loading="lazy" title="Chocolate Badam store location"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#home" class="brand"><span class="mark">CB</span><span>Chocolate Badam</span></a>
+        <p>India's premium chocolate &amp; gift destination. Fresh, handcrafted chocolates delivered with love from Mandi Dabwali, Haryana.</p>
+        <div class="social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="https://wa.me/918360780792" aria-label="WhatsApp">WA</a>
+          <a href="#" aria-label="YouTube">YT</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#offers">Offers</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Stay Updated</h5>
+        <p style="color:var(--cream-dim); font-size:.84rem; line-height:1.6;">Subscribe for new arrivals and festive offers.</p>
+        <form class="news-form" onsubmit="return false;">
+          <input type="email" placeholder="Your email">
+          <button>Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Copyright © 2026 Chocolate Badam. All Rights Reserved.</span>
+      <div class="legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/918360780792?text=Hi%20Chocolate%20Badam%2C%20I%27d%20like%20to%20order%20chocolates!" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.46 1.32 4.92L2 22l5.32-1.39a9.93 9.93 0 0 0 4.72 1.2h.01c5.46 0 9.91-4.45 9.91-9.9C21.96 6.45 17.5 2 12.04 2zm0 18.1h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.16.83.84-3.08-.2-.32a8.18 8.18 0 0 1-1.27-4.39c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.27.86 5.82 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.53-3.7 8.28-8.18 8.28zm4.51-6.16c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.96-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.99-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.47-.01-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.04 0 1.2.88 2.36 1 2.52.12.16 1.73 2.64 4.2 3.7.59.25 1.05.4 1.41.51.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+</a>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // mobile menu
+  const burger = document.getElementById('burgerBtn');
+  const mobMenu = document.getElementById('mobMenu');
+  const mobOverlay = document.getElementById('mobOverlay');
+  const mobClose = document.getElementById('mobClose');
+  function openMenu(){ mobMenu.classList.add('open'); mobOverlay.classList.add('open'); }
+  function closeMenu(){ mobMenu.classList.remove('open'); mobOverlay.classList.remove('open'); }
+  burger.addEventListener('click', openMenu);
+  mobClose.addEventListener('click', closeMenu);
+  mobOverlay.addEventListener('click', closeMenu);
+  mobMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+  // category chips
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+    });
+  });
+
+  // faq accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if(!isOpen) item.classList.add('open');
+    });
+  });
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
